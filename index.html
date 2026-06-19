@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华体会 · 轻量导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f7fb;
+            color: #1e1e2a;
+            line-height: 1.6;
+        }
+
+        /* 顶部导航 — 深色 */
+        .nav {
+            background: #0b0f1a;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav .logo {
+            font-weight: 600;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: #eaeef5;
+        }
+
+        .nav .logo span {
+            color: #87b9f0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #bcc7da;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #f0f4ff;
+            border-bottom-color: #87b9f0;
+        }
+
+        /* 深色 hero 头图 */
+        .hero {
+            background: linear-gradient(145deg, #121826 0%, #1f293f 100%);
+            color: #e5ecf5;
+            text-align: center;
+            padding: 4.5rem 2rem 3.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h1 i {
+            color: #9fc3f0;
+            font-style: normal;
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto 1.8rem;
+            font-size: 1.1rem;
+            color: #cddaea;
+        }
+
+        .hero .meta-tag {
+            display: inline-block;
+            background: #2b3750;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #b6cae5;
+            border: 1px solid #3a4a6a;
+        }
+
+        /* 浅色正文区 */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 2rem 1.8rem;
+        }
+
+        .intro-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 2.5rem;
+            margin: -2rem auto 2.5rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+            position: relative;
+            z-index: 2;
+            border: 1px solid #eef2f9;
+        }
+
+        .intro-card p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: #2c3343;
+        }
+
+        .intro-card a {
+            color: #2266cc;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b0c8e8;
+        }
+
+        .intro-card a:hover {
+            color: #0b3b7a;
+            border-bottom-style: solid;
+        }
+
+        /* 三个场景模块 — 卡片式 */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin: 3rem 0 2.5rem;
+        }
+
+        .scene-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem 1.8rem 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+            transition: transform 0.15s, box-shadow 0.2s;
+            border: 1px solid #eaeef6;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 20, 40, 0.06);
+        }
+
+        .scene-card .emoji-badge {
+            display: inline-block;
+            background: #edf2fc;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 1.5rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .scene-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: #1c2538;
+        }
+
+        .scene-card p {
+            font-size: 0.95rem;
+            color: #3b4457;
+        }
+
+        .scene-card .scene-link {
+            display: inline-block;
+            margin-top: 1.2rem;
+            color: #2266cc;
+            font-weight: 500;
+            border-bottom: 1px solid #c5d7f0;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .scene-card .scene-link:hover {
+            border-bottom: 1px solid #2266cc;
+        }
+
+        /* 常见说明（faq 摘要） */
+        .faq-section {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 2.5rem;
+            margin: 2rem 0 2.8rem;
+            border: 1px solid #eaeef6;
+        }
+
+        .faq-section h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #141b2b;
+            letter-spacing: -0.3px;
+        }
+
+        .faq-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f3fa;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item strong {
+            font-weight: 600;
+            color: #1d2a41;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-item p {
+            margin: 0.25rem 0 0;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+
+        .faq-item a {
+            color: #2266cc;
+            border-bottom: 1px dotted #b8cde8;
+            text-decoration: none;
+        }
+
+        .faq-item a:hover {
+            border-bottom-style: solid;
+        }
+
+        /* 轻量页脚 */
+        .footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem 2rem;
+            color: #5b6a83;
+            font-size: 0.85rem;
+            border-top: 1px solid #dfe6f0;
+            background: #f9fbfe;
+        }
+
+        .footer a {
+            color: #4a6180;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .scene-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem 1.2rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .scene-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .intro-card,
+            .faq-section {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .container {
+                padding: 1rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 1rem 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 深色 -->
+    <nav class="nav">
+        <div class="logo"><span>◆</span> 华体会 · 轻读</div>
+        <ul class="nav-links">
+            <li><a href="#intro">日常</a></li>
+            <li><a href="#scenes">场景</a></li>
+            <li><a href="#faq">说明</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero 深色头图 -->
+    <header class="hero">
+        <h1>从容查阅 <i>·</i> 对照延伸</h1>
+        <p>在信息流动中，保持一种温和的节奏。<br>从日常查询到延伸阅读，让每个页面都成为安静的入口。</p>
+        <span class="meta-tag">轻量导航 · 华体会</span>
+    </header>
+
+    <!-- 正文浅色区 -->
+    <div class="container" id="intro">
+
+        <div class="intro-card">
+            <p>许多时候，我们需要的并不是层出不穷的新消息，而是稳定、清晰的内容结构。无论是快速检索某个概念，还是沿着线索横向对照，<a href="https://index-home-hth.com.cn">华体会</a>都希望提供一种不嘈杂的阅读节奏。没有弹窗干扰，没有过度渲染，页面本身退到背后，让信息浮现出来。</p>
+            <p>从最近整理的资料来看，围绕“查询—对照—延伸”这个三角，很多零散的片段可以重新组织。比如把一个主题下的不同说法并列放置，或者把时间线上的变化用卡片呈现，都会让理解更自然。这恰好也是<a href="https://index-home-hth.com.cn">华体会</a>一直保持的风格：不堆砌，但足够清晰。</p>
+        </div>
+
+        <!-- 三个场景模块 -->
+        <div class="scene-grid" id="scenes">
+            <div class="scene-card">
+                <div class="emoji-badge">📋</div>
+                <h3>日常查询</h3>
+                <p>遇到一个陌生的术语或想核对某个表述时，打开页面直接检索。关键词高亮，相关段落集中排列，省去反复跳转的麻烦。</p>
+                <a href="https://index-home-hth.com.cn" class="scene-link">华体会</a>
+            </div>
+            <div class="scene-card">
+                <div class="emoji-badge">🔁</div>
+                <h3>对照阅读</h3>
+                <p>同一话题的不同版本、不同来源的说法，并排或上下对比。差异点自动标记，方便快速把握全貌，适合做轻量研究或内容梳理。</p>
+                <a href="https://index-home-hth.com.cn" class="scene-link">华体会</a>
+            </div>
+            <div class="scene-card">
+                <div class="emoji-badge">🧭</div>
+                <h3>延伸脉络</h3>
+                <p>从一个条目出发，沿着内部链接和参考线索逐步展开。不依赖算法推荐，而是靠结构化的关联页面自然延展，保持阅读的主动性。</p>
+                <a href="https://index-home-hth.com.cn" class="scene-link">华体会</a>
+            </div>
+        </div>
+
+        <!-- 常见说明（FAQ 摘要） -->
+        <div class="faq-section" id="faq">
+            <h2>一些常见说明</h2>
+
+            <div class="faq-item">
+                <strong>页面内容是否持续更新？</strong>
+                <p>是的，不过更新节奏以“完善”为主，而非频繁推送。每次调整都围绕可读性和结构透明度，不为了更新而更新。你可以在 <a href="https://index-home-hth.com.cn">华体会</a> 中看到最近的补充记录。</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>移动端浏览体验如何？</strong>
+                <p>全部页面均采用响应式布局，在手机、平板和桌面端都有良好的可读性。导航折叠、卡片自适应、字号随屏宽微调，不缩放也能轻松阅读。</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>可以自由引用或分享页面内容吗？</strong>
+                <p>当然。页面中的事实性内容欢迎引用，只需注明来源即可。如果是个人笔记或对照用途，直接使用链接或截图都没有问题。保持信息的真实和清晰是最重要的。</p>
+            </div>
+
+            <div class="faq-item" style="border-bottom: none;">
+                <strong>有没有邮件订阅或推送？</strong>
+                <p>目前没有。页面保持纯粹的“访问 - 阅读”模式，不收集邮箱，不发送通知。如果你想了解结构变化，偶尔回来看一眼就好。</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+        <p>内容持续梳理 · 保持温和节奏<br>主题页面：<a href="https://index-home-hth.com.cn">华体会</a> · 无需注册 · 无推送</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">一种轻量导航式的阅读结构</p>
+    </footer>
+
+</body>
+</html>
